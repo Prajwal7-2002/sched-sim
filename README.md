@@ -11,7 +11,7 @@
 [![Docs](https://github.com/Prajwal7-2002/sched-sim/actions/workflows/docs.yml/badge.svg)](https://prajwal7-2002.github.io/sched-sim/)
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
 [![Python](https://img.shields.io/badge/python-3.11%2B-blue)](https://www.python.org/)
-[![Hardware](https://img.shields.io/badge/CPU-100%25_Deterministic-green.svg)](#)
+[![Hardware](https://img.shields.io/badge/CPU-Deterministic-green.svg)](#)
 [![Calibrated](https://img.shields.io/badge/Calibrated_With-servebench_%26_mini--infer-teal.svg)](#)
 
 A high-fidelity, CPU-first **discrete-event simulator (DES) for LLM serving schedulers**.
@@ -22,7 +22,7 @@ In modern inference clusters (vLLM, TGI, TensorRT-LLM, SGLang, DistServe), **the
 3. What happens when the physical KV-cache runs out of memory (swapping to CPU DRAM vs eviction and recomputation).
 4. When to disaggregate prefill and decode phases onto specialized GPU worker pools (Splitwise / DistServe architecture).
 
-Testing these policies on real GPU clusters (e.g. 8x H100 nodes) is **slow, noisy, and expensive (\$20–\$50/hr)**. `sched-sim` simulates hours of multi-GPU serving traffic in **seconds on any standard CPU**, using analytical performance models calibrated on, and checked out of sample against, real serving runs measured with **[servebench](https://github.com/Prajwal7-2002/servebench)** and **[mini-infer](https://github.com/Prajwal7-2002/mini-infer)**.
+Testing these policies on real GPU clusters (e.g. 8x H100 nodes) is **slow, noisy, and expensive**. `sched-sim` simulates hours of multi-GPU serving traffic in **seconds on any standard CPU**, using analytical performance models calibrated on, and checked out of sample against, real serving runs measured with **[servebench](https://github.com/Prajwal7-2002/servebench)** and **[mini-infer](https://github.com/Prajwal7-2002/mini-infer)**.
 
 > 🌐 **Interactive Web Studio Live:** Simulate continuous batching, Sarathi chunked prefill, and Head-of-Line starvation directly in your browser with zero cold start: [**huggingface.co/spaces/prajwalpujari16/sched-sim**](https://huggingface.co/spaces/prajwalpujari16/sched-sim)
 
@@ -84,7 +84,7 @@ Simulate **Chunked Prefill** serving a long-context RAG workload on an **NVIDIA 
 sched-sim run --scheduler chunked --workload rag --hardware a100 --duration 10
 ```
 
-> **Runs 100% on your CPU**: You do **not** need an A100 or any GPU to run `sched-sim`. It simulates hours of multi-GPU serving traffic in seconds on any standard CPU. The `--hardware` flag tells the discrete-event engine which cluster architecture to mathematically simulate (`a100`, `h100`, `t4`, `rtx3050`, or a custom JSON profile).
+> **Runs on your CPU**: You do **not** need an A100 or any GPU to run `sched-sim`. It simulates hours of multi-GPU serving traffic in seconds on any standard CPU. The `--hardware` flag tells the discrete-event engine which cluster architecture to mathematically simulate (`a100`, `h100`, `t4`, `rtx3050`, or a custom JSON profile).
 
 ### 2. Compare Schedulers Side-by-Side (Identical Trace)
 Benchmark all 5 scheduling policies on the exact same Poisson arrival trace:
@@ -151,9 +151,9 @@ sched-sim run --scheduler cache_aware --workload rag --hardware a100 --trace-out
 ```
 
 Drag and drop `trace.json` directly into **Perfetto** to visually analyze:
-- **Prefill vs. Decode vs. Mixed Slices**: Microsecond-accurate forward pass durations on the GPU accelerator.
-- **Request Streams**: Exact arrival, TTFT first-token timestamps, and completion times.
-- **Counter Tracks**: Real-time GPU KV-cache memory utilization (%) and concurrent batch stream counts.
+- **Prefill vs. Decode vs. Mixed Slices**: simulated forward-pass durations (model estimates, not measurements; see the validation section for how far they are from real runs).
+- **Request Streams**: arrival, first-token and completion times of each simulated request.
+- **Counter Tracks**: simulated KV-cache memory utilization (%) and concurrent batch size over time.
 
 ---
 
