@@ -30,7 +30,7 @@ uv run python examples/03_perfetto_trace_export.py
 
 Before submitting a Pull Request, please ensure your contribution adheres to these fundamental design invariants:
 
-1. **Deterministic & 100% CPU-First**:
+1. **Deterministic & CPU-First**:
    * `sched-sim` simulates hours of multi-GPU serving traffic in **seconds on any standard CPU**.
    * It must never require a physical GPU or proprietary CUDA compiler to execute or test.
 2. **First-Principles Analytical Roofline Mechanics**:
